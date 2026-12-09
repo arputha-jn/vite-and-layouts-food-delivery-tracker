@@ -1,0 +1,46 @@
+/* Mobile-first base styles (320px+) */
+.tracker-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.order-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  background: #ffffff;
+  touch-action: manipulation;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.track-btn {
+  min-height: 44px; /* Comfortable touch target */
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+}
+
+/* Tablet breakpoint */
+@media (min-width: 768px) {
+  .tracker-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* Desktop breakpoint */
+@media (min-width: 1024px) {
+  .tracker-grid {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 1.5rem;
+  }
+}
+
+/* Hover styles only on devices with fine pointer + hover support */
+@media (hover: hover) and (pointer: fine) {
+  .order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+}
